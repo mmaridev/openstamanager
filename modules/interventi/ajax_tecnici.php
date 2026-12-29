@@ -467,7 +467,19 @@ $("#tecnici .tipo_icon_after").on("change", function() {
     aggiornaSessioneInline($(this).closest("tr").data("id"));
 });
 
-$("[id^=data_inizio_], [id^=data_fine_], [id^=ore_]").on("dp.hide change", function (e) {
+$("[id^=data_inizio_], [id^=data_fine_]").on("dp.hide", function () {
+    let id = $(this).closest("tr").data("id");
+    let altro_orario = $("#data_inizio_" + id + ", #data_fine_" + id).not(this);
+
+    // Passando all\'altro orario della sessione si salva all\'uscita da quello: il ricaricamento della tabella interromperebbe la digitazione
+    setTimeout(function () {
+        if (!altro_orario.is(":focus")) {
+            aggiornaSessioneInline(id);
+        }
+    });
+});
+
+$("[id^=ore_]").on("change", function () {
     aggiornaSessioneInline($(this).closest("tr").data("id"));
 });
 

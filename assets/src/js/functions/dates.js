@@ -60,6 +60,8 @@ function initTimestampInput(input) {
         sideBySide: true,
         useCurrent: false,
         stepping: globals.minute_stepping,
+        // Tasti necessari per modificare il testo: il calendario li userebbe per cambiare o svuotare la data
+        keyBinds: {left: null, right: null, delete: null},
         widgetPositioning: {
             horizontal: 'left',
             vertical: 'auto'
