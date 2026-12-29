@@ -1285,7 +1285,8 @@ switch (post('op')) {
         $sessione->orario_inizio = post('data_inizio');
         $sessione->orario_fine = post('data_fine');
         if (post('ore') != round($sessione->ore, 2)) {
-            $sessione->orario_fine = Carbon::parse(post('data_inizio'))->addSeconds(round(post('ore') * 3600, 2))->format('Y-m-d H:i:s');
+            // Le ore della sessione sono calcolate al minuto: i secondi verrebbero troncati
+            $sessione->orario_fine = Carbon::parse(post('data_inizio'))->addMinutes((int) round(post('ore') * 60))->format('Y-m-d H:i:s');
         } else {
             $sessione->orario_fine = post('data_fine');
         }
